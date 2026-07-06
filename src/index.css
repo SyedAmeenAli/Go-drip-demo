@@ -1,0 +1,250 @@
+
+/* The user specifically asked to use Vanilla CSS and NOT tailwind unless requested. 
+   Wait, they said "Use Vanilla CSS for maximum flexibility and control. Avoid using TailwindCSS unless the USER explicitly requests it". 
+   So I must NOT use tailwind directives! 
+   I will write pure CSS for everything. 
+*/
+
+:root {
+  /* Colors */
+  --color-bg: #0D0D0F;
+  --color-surface: #17181C;
+  --color-text-primary: #F3F0EA;
+  --color-text-muted: #C9C3B8;
+  --color-accent-chrome: #B8BCC7;
+  --color-accent-tabs: #6C7A4B;
+  --color-accent-sale: #8E2C2C;
+
+  /* Typography */
+  --font-display: 'Oswald', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  
+  /* Grid & Spacing */
+  --grid-max-width: 1440px;
+  --grid-margin: 48px;
+  --grid-gutter: 20px;
+
+  /* Effects */
+  --shadow-atmospheric: 0 30px 80px rgba(0,0,0,0.28);
+  --border-inset: 1px solid rgba(255,255,255,0.08);
+
+  /* Easings */
+  --ease-primary: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-hover: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-hover: 320ms;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --grid-margin: 20px;
+    --grid-gutter: 16px;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Typography Utilities */
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.text-hero {
+  font-size: clamp(3rem, 8vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.micro-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+/* Layout Utilities */
+.container {
+  width: 100%;
+  max-width: var(--grid-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--grid-margin);
+  padding-right: var(--grid-margin);
+}
+
+.grid {
+  display: grid;
+  gap: var(--grid-gutter);
+}
+
+.grid-12 {
+  grid-template-columns: repeat(12, 1fr);
+}
+
+@media (max-width: 1024px) {
+  .grid-12 {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-12 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* UI Elements */
+.surface {
+  background-color: var(--color-surface);
+  border: var(--border-inset);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 32px;
+  background-color: var(--color-text-primary);
+  color: var(--color-bg);
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  border: none;
+  cursor: pointer;
+  transition: transform var(--duration-hover) var(--ease-hover), 
+              background-color var(--duration-hover) var(--ease-hover),
+              box-shadow var(--duration-hover) var(--ease-hover);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.card {
+  transition: transform var(--duration-hover) var(--ease-hover),
+              box-shadow var(--duration-hover) var(--ease-hover);
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: var(--shadow-atmospheric);
+}
+
+/* Custom Cursor */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s var(--ease-hover), height 0.3s var(--ease-hover), background-color 0.3s var(--ease-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 1024px) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+.custom-cursor.active {
+  width: 64px;
+  height: 64px;
+  background-color: rgba(255,255,255,0.1);
+  backdrop-filter: blur(4px);
+}
+
+.custom-cursor-label {
+  opacity: 0;
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  transition: opacity 0.3s;
+}
+
+.custom-cursor.active .custom-cursor-label {
+  opacity: 1;
+}
+
+/* Texture */
+.film-grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.blueprint-bg {
+  background-color: #0A0A0C;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card:hover {
+    transform: none;
+  }
+}
+
+/* Hide default cursor on desktop */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  a, button, input {
+    cursor: none;
+  }
+}
+
+/* Navigation frosted */
+.nav-frosted {
+  background: rgba(13, 13, 15, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: var(--border-inset);
+}
